@@ -3,6 +3,13 @@ html:not([data-theme="dark"]) #navbar {
   --global-hover-color: #4051b5;
 }
 
+/* Own the panel display so framework collapse rules cannot override the toggle. */
+#navbar .navbar-collapse-main {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+}
+
 @media (max-width: 991.98px) {
   body.fixed-top-nav {
     /* The progress-bar runtime adds inline padding for the desktop fixed header. */
@@ -28,12 +35,12 @@ html:not([data-theme="dark"]) #navbar {
   }
 
   #navbar .navbar-collapse-main {
-    display: block !important;
+    display: block;
     flex-basis: 100%;
   }
 
   #navbar .navbar-collapse-main:not(.show) {
-    display: none !important;
+    display: none;
   }
 
   #navbar .navbar-menu-list {
