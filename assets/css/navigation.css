@@ -18,9 +18,22 @@ html:not([data-theme="dark"]) #navbar {
     flex-wrap: wrap;
   }
 
+  #navbar .navbar-toggler-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin-left: auto;
+  }
+
   #navbar .navbar-collapse-main {
     display: block !important;
     flex-basis: 100%;
+  }
+
+  #navbar .navbar-collapse-main:not(.show) {
+    display: none !important;
   }
 
   #navbar .navbar-menu-list {
