@@ -4,8 +4,6 @@
 {% assign alternate_label = '中文' %}
 {% assign alternate_aria = '切换至中文版' %}
 {% assign current_marker = '(current)' %}
-{% assign nav_toggle_label = 'Toggle navigation' %}
-{% assign nav_menu_label = 'Menu' %}
 {% assign search_label = 'Open search' %}
 {% assign theme_label = 'Change color theme' %}
 {% assign localized_site_title = site.title %}
@@ -15,8 +13,6 @@
   {% assign alternate_label = 'EN' %}
   {% assign alternate_aria = 'Switch to English' %}
   {% assign current_marker = '（当前）' %}
-  {% assign nav_toggle_label = '切换导航' %}
-  {% assign nav_menu_label = '导航' %}
   {% assign search_label = '打开搜索' %}
   {% assign theme_label = '切换配色' %}
   {% assign localized_site_title = '马子睿' %}
@@ -56,27 +52,11 @@
         <!-- Social Icons -->
         <div class="navbar-brand social">{% social_links %}</div>
       {% else %}
-        <a class="navbar-brand title font-weight-lighter d-sm-none" href="{{ home_url | relative_url }}">{{ localized_site_title }}</a>
+        <a class="navbar-brand navbar-home-brand title font-weight-lighter" href="{{ home_url | relative_url }}">{{ localized_site_title }}</a>
       {% endif %}
 
-      <!-- Navbar Toggle -->
-      <button
-        class="navbar-toggler navbar-toggler-main"
-        type="button"
-        data-nav-toggle="navbarNav"
-        aria-controls="navbarNav"
-        aria-expanded="true"
-        aria-label="{{ nav_toggle_label }}"
-      >
-        <span class="navbar-menu-label">{{ nav_menu_label }}</span>
-        <span class="navbar-toggle-icon" aria-hidden="true">
-          <span class="icon-bar top-bar"></span>
-          <span class="icon-bar middle-bar"></span>
-          <span class="icon-bar bottom-bar"></span>
-        </span>
-      </button>
-
-      <div class="collapse navbar-collapse navbar-collapse-main show" id="navbarNav">
+      <!-- Navigation stays expanded at every screen size. -->
+      <div class="navbar-collapse navbar-collapse-main" id="navbarNav">
         <ul class="navbar-nav navbar-menu-list flex-nowrap">
           {% assign about_title = 'About' %}
           {% for nav_page in site.pages %}

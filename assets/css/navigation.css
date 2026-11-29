@@ -3,7 +3,7 @@ html:not([data-theme="dark"]) #navbar {
   --global-hover-color: #4051b5;
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 991.98px) {
   body.fixed-top-nav {
     /* The progress-bar runtime adds inline padding for the desktop fixed header. */
     padding-top: 0 !important;
@@ -14,19 +14,18 @@ html:not([data-theme="dark"]) #navbar {
     position: relative;
   }
 
-  #navbar .navbar-toggler-main {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 44px;
+  #navbar .container {
+    flex-wrap: wrap;
   }
 
-  #navbar .navbar-menu-label {
-    font-size: 0.9375rem;
+  #navbar .navbar-collapse-main {
+    display: block !important;
+    flex-basis: 100%;
   }
 
   #navbar .navbar-menu-list {
     display: grid;
+    width: 100%;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.125rem 0.5rem;
     margin-top: 0.5rem;
@@ -57,5 +56,11 @@ html:not([data-theme="dark"]) #navbar {
 
   #progress {
     top: 0 !important;
+  }
+}
+
+@media (min-width: 992px) {
+  #navbar .navbar-home-brand {
+    display: none;
   }
 }
