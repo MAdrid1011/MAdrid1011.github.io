@@ -1,0 +1,279 @@
+/* Publications & Featured Work */
+
+.publications-by-role h2.publication-group-heading {
+  color: #929292;
+  letter-spacing: 0.01em;
+}
+
+.publications ol.bibliography {
+  display: grid;
+  gap: 0.9rem;
+  list-style: none;
+  padding-left: 0;
+  margin-top: 0;
+}
+
+.publications ol.bibliography > li {
+  margin-bottom: 0;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: var(--site-radius-md);
+  background: var(--global-card-bg-color);
+  box-shadow: var(--site-shadow-sm);
+  transition:
+    border-color 220ms var(--site-ease),
+    box-shadow 220ms var(--site-ease),
+    transform 220ms var(--site-ease);
+}
+
+.publications ol.bibliography > li:hover {
+  border-color: var(--site-accent-border);
+  box-shadow: var(--site-shadow-md);
+  transform: translateY(-2px);
+}
+
+.publications ol.bibliography > li > .row {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, 11.25rem) minmax(0, 1fr);
+  gap: 0.85rem 1.2rem;
+  align-items: start;
+  margin-inline: 0;
+}
+
+.publications ol.bibliography > li > .row > [class*="col"] {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  padding-inline: 0;
+}
+
+/* Venue badge & preview thumbnail */
+.publications ol.bibliography li .abbr {
+  margin-bottom: 0;
+}
+
+.publications ol.bibliography li .abbr abbr.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 0.55rem;
+  padding: 0.34rem 0.55rem;
+  border-radius: 0.42rem;
+  color: #ffffff !important;
+  font-size: 0.73rem;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 6px rgb(15 23 42 / 14%);
+}
+
+.publications ol.bibliography li .abbr abbr.badge a {
+  color: #ffffff !important;
+  text-decoration: none;
+}
+
+.publications ol.bibliography li .abbr abbr.badge a:hover {
+  color: #ffffff !important;
+  text-decoration: none;
+  opacity: 0.92;
+}
+
+.publications ol.bibliography li .abbr figure {
+  margin: 0;
+}
+
+.publications ol.bibliography li .abbr img.preview {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem !important;
+  border: 1px solid var(--global-divider-color);
+  background: #ffffff;
+  transition:
+    transform 260ms var(--site-ease),
+    box-shadow 260ms var(--site-ease);
+}
+
+.publications ol.bibliography > li:hover .abbr img.preview {
+  transform: scale(1.02);
+  box-shadow: var(--site-shadow-sm);
+}
+/* Fit these diagrams to their content instead of their padded 16:9 canvases. */
+.publications .abbr img.preview[src*="/scarf.webp"] {
+  aspect-ratio: 900 / 406;
+  object-fit: cover;
+}
+
+.publications .abbr img.preview[src*="/ahasd.webp"] {
+  aspect-ratio: 900 / 418;
+  object-fit: cover;
+}
+
+/* Title, authors, venue, and status */
+.publications ol.bibliography li .title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--global-text-color);
+  margin-bottom: 0.28rem;
+}
+
+.publications ol.bibliography li .author {
+  font-size: 0.9rem;
+  line-height: 1.54;
+  color: var(--global-text-color-light);
+}
+
+.publications ol.bibliography li .author > em {
+  color: var(--global-text-color);
+  font-weight: 700;
+  font-style: normal;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--global-theme-color) 65%, transparent);
+}
+
+.publications ol.bibliography li .periodical {
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: var(--global-text-color-light);
+  margin-top: 0.22rem;
+}
+
+.publications ol.bibliography li .periodical + .periodical {
+  margin-top: 0.2rem;
+  color: var(--global-text-color);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Action buttons */
+.publications ol.bibliography li .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.65rem;
+}
+
+.publications ol.bibliography li .links a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.24rem 0.68rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.45rem;
+  background: var(--site-surface-subtle);
+  color: var(--global-text-color);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 180ms var(--site-ease),
+    border-color 180ms var(--site-ease),
+    background-color 180ms var(--site-ease),
+    transform 180ms var(--site-ease),
+    box-shadow 180ms var(--site-ease);
+}
+
+.publications ol.bibliography li .links a.btn:hover {
+  color: var(--global-theme-color);
+  border-color: var(--site-accent-border);
+  background: var(--site-accent-soft);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+/* Featured golden award / AE badges button */
+.publications ol.bibliography li .links a.award.btn {
+  border-color: #b45309 !important;
+  background: linear-gradient(135deg, #92400e 0%, #d97706 100%);
+  box-shadow: 0 0.2rem 0.65rem rgb(180 83 9 / 28%);
+  color: #ffffff !important;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.publications ol.bibliography li .links a.award.btn::before {
+  margin-right: 0.35rem;
+  content: "★";
+}
+
+.publications ol.bibliography li .links a.award.btn:hover {
+  border-color: #92400e !important;
+  background: linear-gradient(135deg, #78350f 0%, #b45309 100%);
+  box-shadow: 0 0.38rem 0.95rem rgb(146 64 14 / 38%);
+  color: #ffffff !important;
+  transform: translateY(-1.5px);
+}
+
+.publications ol.bibliography li #ma2026scarf .links a.btn {
+  padding-inline: 0.72rem;
+}
+
+.publications ol.bibliography li #ma2026scarf .links a.award.btn::before {
+  display: inline-block;
+  width: 3.75rem;
+  height: 1.2rem;
+  margin-right: 0.42rem;
+  background-image:
+    url("../img/publication_badges/acm-artifacts-available-v1.1.png"), url("../img/publication_badges/acm-artifacts-functional-v1.1.png"),
+    url("../img/publication_badges/acm-results-reproduced-v1.1.png");
+  background-repeat: no-repeat;
+  background-position:
+    left center,
+    center center,
+    right center;
+  background-size: 1.2rem 1.2rem;
+  content: "";
+  vertical-align: -0.28rem;
+}
+
+/* Expandable abstract / award / bibtex drawers (collapsed by default, expand on click) */
+.publications ol.bibliography li .hidden {
+  max-height: 0;
+  overflow: hidden;
+  border-width: 0;
+}
+
+.publications ol.bibliography li .hidden.open {
+  max-height: 100em;
+  margin-top: 0.75rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: var(--site-radius-sm);
+  background: var(--site-surface-subtle);
+}
+
+.publications ol.bibliography li .hidden.open p {
+  margin: 0.8rem 0.95rem;
+  color: var(--global-text-color);
+  line-height: 1.62;
+  text-align: left;
+}
+
+.publications ol.bibliography li .hidden.open pre {
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.publications ol.bibliography li div.award.hidden.open {
+  border-color: color-mix(in srgb, #d97706 45%, var(--global-divider-color));
+}
+
+@media (max-width: 640px) {
+  .publications ol.bibliography > li {
+    padding: 0.95rem 0.95rem;
+  }
+
+  .publications ol.bibliography > li > .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .publications ol.bibliography li .abbr {
+    max-width: 17.5rem;
+  }
+}
