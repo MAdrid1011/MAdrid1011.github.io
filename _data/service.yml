@@ -26,6 +26,34 @@
   image_credit: "Photo: Lance Asper · Unsplash"
   image_credit_url: https://unsplash.com/photos/a-city-with-tall-buildings-9fxD3UW_C1I
 
+- slug: hpca-2027
+  section: academic
+  year: "2027"
+  date: 2027
+  category: Program Committee
+  role: Artifact Evaluation Program Committee Member
+  venue: 33rd IEEE International Symposium on High-Performance Computer Architecture (HPCA 2027)
+  description: Serving on the Artifact Evaluation Committee and contributing to the evaluation of research artifacts for HPCA 2027.
+  tags:
+    - Artifact Evaluation
+    - Program Committee
+    - HPCA
+  icon: box-open
+  accent: "#b56b2d"
+  url: https://hpca-conf.org/2027/
+  link_label: Conference Web
+  image: /assets/img/service/hpca2027-banner.webp
+  image_width: 1200
+  image_height: 558
+  image_alt: Salt Lake City skyline from the HPCA 2027 official homepage banner
+  image_label: HPCA 2027
+  conference_name: HPCA 2027
+  conference_full_name: 33rd IEEE International Symposium on High-Performance Computer Architecture
+  event_dates: March 20–24, 2027
+  event_location: Salt Lake City, Utah, USA
+  image_credit: "Photo: Invictus323 · CC BY 4.0"
+  image_credit_url: https://creativecommons.org/licenses/by/4.0/
+
 - slug: micro-2026
   section: academic
   year: "2026"

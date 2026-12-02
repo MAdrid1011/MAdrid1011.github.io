@@ -26,6 +26,34 @@
   image_credit: "摄影：Lance Asper · Unsplash"
   image_credit_url: https://unsplash.com/photos/a-city-with-tall-buildings-9fxD3UW_C1I
 
+- slug: hpca-2027
+  section: academic
+  year: "2027"
+  date: 2027 年
+  category: 程序委员会
+  role: 工件评估程序委员会委员
+  venue: 第 33 届 IEEE 国际高性能计算机体系结构研讨会（HPCA 2027）
+  description: 担任 HPCA 2027 工件评估委员会委员，参与会议研究工件的评估工作。
+  tags:
+    - 工件评估
+    - 程序委员会
+    - HPCA
+  icon: box-open
+  accent: "#b56b2d"
+  url: https://hpca-conf.org/2027/
+  link_label: 会议官网
+  image: /assets/img/service/hpca2027-banner.webp
+  image_width: 1200
+  image_height: 558
+  image_alt: HPCA 2027 官方首页的盐湖城城市天际线横幅
+  image_label: HPCA 2027
+  conference_name: HPCA 2027
+  conference_full_name: 第 33 届 IEEE 国际高性能计算机体系结构研讨会
+  event_dates: 2027 年 3 月 20 日至 24 日
+  event_location: 美国·盐湖城
+  image_credit: "摄影：Invictus323 · CC BY 4.0"
+  image_credit_url: https://creativecommons.org/licenses/by/4.0/
+
 - slug: micro-2026
   section: academic
   year: "2026"
