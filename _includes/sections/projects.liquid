@@ -1,0 +1,215 @@
+{% assign is_zh = page.lang | default: 'en' | slice: 0, 2 %}
+{% if is_zh == 'zh' %}
+  {% assign projects_data = site.data.projects_zh %}
+  {% assign engineering_heading = '工程实践' %}
+  {% assign profile_heading = '开源项目主页' %}
+  {% assign repos_heading = '开源仓库' %}
+{% else %}
+  {% assign projects_data = site.data.projects %}
+  {% assign engineering_heading = 'Engineering Practice' %}
+  {% assign profile_heading = 'Open-source Profile' %}
+  {% assign repos_heading = 'Open-source Repositories' %}
+{% endif %}
+
+<section class="featured-project-section" aria-labelledby="engineering-projects">
+  <div class="section-heading">
+    <h2 id="engineering-projects">{{ engineering_heading }}</h2>
+  </div>
+
+  <div class="featured-project-grid">
+    {% for item in projects_data %}
+      <article class="featured-project-card reveal-item" style="--project-accent: {{ item.accent }};">
+        <a
+          class="featured-project-visual featured-project-visual-{{ item.image_fit | default: 'cover' }} featured-project-visual-{{ item.visual_variant | default: 'single' }}"
+          href="{{ item.url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="{{ item.title }}"
+        >
+          {% if item.logos %}
+            <span class="featured-project-logo-pair">
+              {% for logo in item.logos %}
+                <span>
+                  <img
+                    src="{{ logo.image | relative_url }}"
+                    alt="{{ logo.image_alt }}"
+                    width="{{ logo.image_width }}"
+                    height="{{ logo.image_height }}"
+                    loading="eager"
+                    decoding="async"
+                  >
+                </span>
+              {% endfor %}
+            </span>
+          {% elsif item.image_light %}
+            <img
+              class="only-light"
+              src="{{ item.image_light | relative_url }}"
+              alt="{{ item.image_alt }}"
+              width="{{ item.image_width }}"
+              height="{{ item.image_height }}"
+              decoding="async"
+            >
+            <img
+              class="only-dark"
+              src="{{ item.image_dark | relative_url }}"
+              alt="{{ item.image_alt }}"
+              width="{{ item.image_width }}"
+              height="{{ item.image_height }}"
+              decoding="async"
+            >
+          {% else %}
+            <img
+              src="{{ item.image | relative_url }}"
+              alt="{{ item.image_alt }}"
+              width="{{ item.image_width }}"
+              height="{{ item.image_height }}"
+              loading="eager"
+              decoding="async"
+            >
+          {% endif %}
+        </a>
+
+        <div class="featured-project-content">
+          <div class="featured-project-meta">
+            <span>{{ item.category }}</span>
+            <time>{{ item.dates }}</time>
+          </div>
+          <h3>{{ item.title }}</h3>
+          <p class="featured-project-role">{{ item.role }}</p>
+          <p>{{ item.description }}</p>
+          <ul>
+            {% for highlight in item.highlights %}
+              <li>{{ highlight }}</li>
+            {% endfor %}
+          </ul>
+          <a class="featured-project-link" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
+            {{- item.link_label }}
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% if site.data.repositories.github_users %}
+  <section class="project-repos-section" aria-labelledby="opensource-profile">
+    <div class="section-heading">
+      <h2 id="opensource-profile">{{ profile_heading }}</h2>
+    </div>
+
+    <div class="repo-profile-grid">
+      {% for user in site.data.repositories.github_users %}
+        <div class="repo-card reveal-item">
+          <a href="https://github.com/{{ user }}" target="_blank" rel="noopener noreferrer">
+            <img
+              class="only-light"
+              alt="{% if is_zh == 'zh' %}{{ user }} 的 GitHub 统计{% else %}GitHub statistics for {{ user }}{% endif %}"
+              src="{{ '/assets/img/repositories/profile-' | append: user | append: '-light.svg' | relative_url }}"
+              decoding="async"
+            >
+            <img
+              class="only-dark"
+              alt="{% if is_zh == 'zh' %}{{ user }} 的 GitHub 统计{% else %}GitHub statistics for {{ user }}{% endif %}"
+              src="{{ '/assets/img/repositories/profile-' | append: user | append: '-dark.svg' | relative_url }}"
+              decoding="async"
+            >
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if site.repo_trophies.enabled %}
+      {% for user in site.data.repositories.github_users %}
+        {% if site.data.repositories.github_users.size > 1 %}
+          <h4>{{ user }}</h4>
+        {% endif %}
+        <div class="repo-trophy-wrap reveal-item">
+          <a href="https://github.com/{{ user }}" target="_blank" rel="noopener noreferrer">
+            <span class="trophy-desktop">
+              <img
+                class="only-light"
+                alt="{% if is_zh == 'zh' %}{{ user }} 的 GitHub 成就{% else %}GitHub achievements for {{ user }}{% endif %}"
+                src="{{ '/assets/img/repositories/trophies-' | append: user | append: '-6-light.svg' | relative_url }}"
+                loading="lazy"
+                decoding="async"
+              >
+              <img
+                class="only-dark"
+                alt="{% if is_zh == 'zh' %}{{ user }} 的 GitHub 成就{% else %}GitHub achievements for {{ user }}{% endif %}"
+                src="{{ '/assets/img/repositories/trophies-' | append: user | append: '-6-dark.svg' | relative_url }}"
+                loading="lazy"
+                decoding="async"
+              >
+            </span>
+            <span class="trophy-tablet">
+              <img
+                class="only-light"
+                alt="{% if is_zh == 'zh' %}{{ user }} 的 GitHub 成就{% else %}GitHub achievements for {{ user }}{% endif %}"
+                src="{{ '/assets/img/repositories/trophies-' | append: user | append: '-4-light.svg' | relative_url }}"
+                loading="lazy"
+                decoding="async"
+              >
+              <img
+                class="only-dark"
+                alt="{% if is_zh == 'zh' %}{{ user }} 的 GitHub 成就{% else %}GitHub achievements for {{ user }}{% endif %}"
+                src="{{ '/assets/img/repositories/trophies-' | append: user | append: '-4-dark.svg' | relative_url }}"
+                loading="lazy"
+                decoding="async"
+              >
+            </span>
+            <span class="trophy-mobile">
+              <img
+                class="only-light"
+                alt="{% if is_zh == 'zh' %}{{ user }} 的 GitHub 成就{% else %}GitHub achievements for {{ user }}{% endif %}"
+                src="{{ '/assets/img/repositories/trophies-' | append: user | append: '-3-light.svg' | relative_url }}"
+                loading="lazy"
+                decoding="async"
+              >
+              <img
+                class="only-dark"
+                alt="{% if is_zh == 'zh' %}{{ user }} 的 GitHub 成就{% else %}GitHub achievements for {{ user }}{% endif %}"
+                src="{{ '/assets/img/repositories/trophies-' | append: user | append: '-3-dark.svg' | relative_url }}"
+                loading="lazy"
+                decoding="async"
+              >
+            </span>
+          </a>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </section>
+{% endif %}
+
+{% if site.data.repositories.github_repos %}
+  <section class="project-repos-section" aria-labelledby="opensource-repos">
+    <div class="section-heading">
+      <h2 id="opensource-repos">{{ repos_heading }}</h2>
+    </div>
+
+    <div class="repo-cards-grid">
+      {% for repo in site.data.repositories.github_repos %}
+        {% assign repo_key = repo | replace: '/', '-' %}
+        <div class="repo-card reveal-item">
+          <a href="https://github.com/{{ repo }}" target="_blank" rel="noopener noreferrer">
+            <img
+              class="only-light"
+              alt="{{ repo }}"
+              src="{{ '/assets/img/repositories/repo-' | append: repo_key | append: '-light.svg' | relative_url }}"
+              loading="lazy"
+              decoding="async"
+            >
+            <img
+              class="only-dark"
+              alt="{{ repo }}"
+              src="{{ '/assets/img/repositories/repo-' | append: repo_key | append: '-dark.svg' | relative_url }}"
+              loading="lazy"
+              decoding="async"
+            >
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

@@ -31,14 +31,12 @@
 <header>
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
-    <div class="container">
+    <div class="container navbar-bar">
       {% if page.permalink != home_url %}
         <a class="navbar-brand title font-weight-lighter" href="{{ home_url | relative_url }}">
           {% if site.title == 'blank' %}
             {% if site.first_name %}
-              <span class="font-weight-bold">
-                {{- site.first_name -}}
-              </span>
+              <span class="font-weight-bold">{{- site.first_name -}}</span>
             {% endif %}
             {% if site.middle_name %}
               {{- site.middle_name -}}
@@ -57,24 +55,8 @@
         <a class="navbar-brand navbar-home-brand title font-weight-lighter" href="{{ home_url | relative_url }}">{{ localized_site_title }}</a>
       {% endif %}
 
-      <!-- Icon-only toggle; the menu starts expanded. -->
-      <button
-        class="navbar-toggler navbar-toggler-main"
-        type="button"
-        data-nav-toggle="navbarNav"
-        aria-controls="navbarNav"
-        aria-expanded="true"
-        aria-label="{{ nav_toggle_label }}"
-      >
-        <span class="navbar-toggle-icon" aria-hidden="true">
-          <span class="icon-bar top-bar"></span>
-          <span class="icon-bar middle-bar"></span>
-          <span class="icon-bar bottom-bar"></span>
-        </span>
-      </button>
-
       <div class="navbar-collapse-main show" id="navbarNav">
-        <ul class="navbar-nav navbar-menu-list flex-nowrap">
+        <ul class="navbar-nav navbar-menu-list">
           {% assign about_title = 'About' %}
           {% for nav_page in site.pages %}
             {% assign nav_page_lang = nav_page.lang | default: 'en' %}
@@ -155,38 +137,49 @@
               {% endif %}
             {% endif %}
           {% endfor %}
-
-          <li class="nav-item language-switch">
-            <a
-              class="nav-link"
-              href="{{ language_url | relative_url }}"
-              lang="{{ alternate_lang }}"
-              hreflang="{{ alternate_lang }}"
-              aria-label="{{ alternate_aria }}"
-            >
-              <i class="fa-solid fa-language" aria-hidden="true"></i><span>{{ alternate_label }}</span>
-            </a>
-          </li>
-
-          {% if site.search_enabled %}
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" type="button" title="{{ search_label }}" aria-label="{{ search_label }}">
-                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
-              </button>
-            </li>
-          {% endif %}
-          {% if site.enable_darkmode %}
-            <!-- Toggle theme mode -->
-            <li class="toggle-container">
-              <button id="light-toggle" type="button" title="{{ theme_label }}" aria-label="{{ theme_label }}">
-                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
-              </button>
-            </li>
-          {% endif %}
         </ul>
+      </div>
+
+      <div class="navbar-utilities">
+        <a
+          class="navbar-lang-btn"
+          href="{{ language_url | relative_url }}"
+          lang="{{ alternate_lang }}"
+          hreflang="{{ alternate_lang }}"
+          aria-label="{{ alternate_aria }}"
+        >
+          <i class="fa-solid fa-language" aria-hidden="true"></i><span>{{ alternate_label }}</span>
+        </a>
+
+        {% if site.search_enabled %}
+          <button id="search-toggle" class="navbar-search-btn" type="button" title="{{ search_label }}" aria-label="{{ search_label }}">
+            <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+          </button>
+        {% endif %}
+
+        {% if site.enable_darkmode %}
+          <button id="light-toggle" class="navbar-theme-btn" type="button" title="{{ theme_label }}" aria-label="{{ theme_label }}">
+            <i class="fa-half-sun-moon" id="light-toggle-system"></i>
+            <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
+            <i class="fa-solid fa-sun" id="light-toggle-light"></i>
+          </button>
+        {% endif %}
+
+        <!-- Icon-only toggle; the menu starts expanded on compact widths. -->
+        <button
+          class="navbar-toggler navbar-toggler-main"
+          type="button"
+          data-nav-toggle="navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="true"
+          aria-label="{{ nav_toggle_label }}"
+        >
+          <span class="navbar-toggle-icon" aria-hidden="true">
+            <span class="icon-bar top-bar"></span>
+            <span class="icon-bar middle-bar"></span>
+            <span class="icon-bar bottom-bar"></span>
+          </span>
+        </button>
       </div>
     </div>
   </nav>

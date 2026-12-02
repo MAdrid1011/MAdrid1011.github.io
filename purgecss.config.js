@@ -23,5 +23,9 @@ module.exports = {
     // and page chrome (scroll-progress bar, ToC) bleeds through a zoomed image.
     "medium-zoom-overlay",
     "medium-zoom-image--opened",
+    // Progressive UI state classes toggled by site-enhance.js
+    "is-scrolled",
+    "reveal-pending",
+    "reveal-visible",
   ],
 };

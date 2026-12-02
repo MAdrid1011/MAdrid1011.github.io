@@ -1,5 +1,6 @@
 <!doctype html>
 {% assign document_lang = page.lang | default: site.lang %}
+{% assign rendered_content = content | replace: '>Website<', '>Web<' | replace: '>HTML<', '>Page<' %}
 <html lang="{{ document_lang }}">
   <!-- Head -->
   <head>
@@ -25,11 +26,11 @@
         <link rel="alternate" hreflang="x-default" href="{{ page.url | absolute_url }}">
       {% endunless %}
     {% endif %}
-    <link rel="stylesheet" href="{{ '/assets/css/language-switch.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/navigation.css' | relative_url | bust_file_cache }}">
-    <link rel="stylesheet" href="{{ '/assets/css/page-titles.css' | relative_url | bust_file_cache }}">
-    {% if page.cv_responsive %}
-      <link rel="stylesheet" href="{{ '/assets/css/cv-responsive.css' | relative_url | bust_file_cache }}">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url | bust_file_cache }}">
+    {% if page.page_styles %}
+      {% for style_name in page.page_styles %}
+        <link rel="stylesheet" href="{{ '/assets/css/' | append: style_name | append: '.css' | relative_url | bust_file_cache }}">
+      {% endfor %}
     {% endif %}
   </head>
 
@@ -39,14 +40,14 @@
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    <div class="container mt-5 site-main" role="main">
       {% if page.toc and page.toc.sidebar %}
         {% assign toc_collapse = page.toc.collapse | default: 'expanded' %}
         {% assign toc_collapse_depth = page.toc.collapse_depth | default: '' %}
         {% if page.toc.sidebar == 'right' %}
-          <div class="row">
-            <div class="col-sm-9">{{ content | replace: '>Website<', '>Web<' | replace: '>HTML<', '>Page<' }}</div>
-            <div class="col-sm-3">
+          <div class="toc-layout toc-layout-right">
+            <div class="toc-main-col">{{ rendered_content }}</div>
+            <div class="toc-sidebar-col">
               <nav
                 id="toc-sidebar"
                 class="sticky-top toc toc-sidebar"
@@ -57,8 +58,8 @@
             </div>
           </div>
         {% else %}
-          <div class="row">
-            <div class="col-sm-3">
+          <div class="toc-layout">
+            <div class="toc-sidebar-col">
               <nav
                 id="toc-sidebar"
                 class="sticky-top toc toc-sidebar"
@@ -67,11 +68,11 @@
                 data-toc-collapse-depth="{{ toc_collapse_depth }}"
               ></nav>
             </div>
-            <div class="col-sm-9">{{ content | replace: '>Website<', '>Web<' | replace: '>HTML<', '>Page<' }}</div>
+            <div class="toc-main-col">{{ rendered_content }}</div>
           </div>
         {% endif %}
       {% else %}
-        {{ content | replace: '>Website<', '>Web<' | replace: '>HTML<', '>Page<' }}
+        {{ rendered_content }}
       {% endif %}
     </div>
 

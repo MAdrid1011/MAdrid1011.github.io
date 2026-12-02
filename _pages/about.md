@@ -4,29 +4,29 @@ title: About
 permalink: /
 lang: en
 translation_url: /zh/
-disable_masonry: true
-disable_math: true
+page_styles:
+  - page-publications
 subtitle: Doctoral Student · Computer Architecture · Institute of Computing Technology
 
 profile:
   align: right
   image: prof_pic.webp
-  image_circular: false # crops the image to make it circular
+  image_circular: false
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
+selected_papers: true
 selected_papers_title: Featured Work
 selected_papers_url: /publications/
-social: true # includes social icons at the bottom of the page
+social: true
 
 announcements:
-  enabled: false # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: false
+  scrollable: true
+  limit: 5
 
 latest_posts:
   enabled: false
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  scrollable: true
+  limit: 3
 ---
 
 I am an M.S.–Ph.D. student at the [**High-Throughput Computer Research Center**](https://ict.cas.cn/jssgk/zzjg/kyxt/gtljsj/), [**Institute of Computing Technology, Chinese Academy of Sciences**](https://english.ict.cas.cn/). I completed the Hua Xia Talent Program in Computer Science and Technology at the [**University of Science and Technology of China**](https://en.ustc.edu.cn/), where I received dual bachelor's degrees in Computer Science and Technology and Finance in 2024.

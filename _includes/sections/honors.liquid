@@ -1,0 +1,28 @@
+{% assign is_zh = page.lang | default: 'en' | slice: 0, 2 %}
+{% if is_zh == 'zh' %}
+  {% assign honors = site.data.honors_zh %}
+  {% assign list_label = '荣誉' %}
+{% else %}
+  {% assign honors = site.data.honors %}
+  {% assign list_label = 'Honors' %}
+{% endif %}
+
+<div class="honors-showcase">
+  <ol class="honor-list" aria-label="{{ list_label }}">
+    {% for honor in honors %}
+      <li class="honor-item honor-tier-{{ honor.tier }} honor-category-{{ honor.category }} reveal-item">
+        <time class="honor-year">{{ honor.year }}</time>
+        <div class="honor-copy">
+          <span class="honor-title">{{ honor.title }}</span>
+          {% if honor.summary %}
+            <span class="honor-summary">{{ honor.summary }}</span>
+          {% endif %}
+        </div>
+        <span class="honor-badges">
+          <span class="honor-level">{{ honor.level_label }}</span>
+          <span class="honor-category">{{ honor.category_label }}</span>
+        </span>
+      </li>
+    {% endfor %}
+  </ol>
+</div>

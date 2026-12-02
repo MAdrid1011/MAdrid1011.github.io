@@ -1,0 +1,20 @@
+{% assign is_zh = page.lang | default: 'en' | slice: 0, 2 %}
+{% if is_zh == 'zh' %}
+  {% assign first_heading = '一作论文' %}
+  {% assign collab_heading = '合作论文' %}
+{% else %}
+  {% assign first_heading = 'First-Author Papers' %}
+  {% assign collab_heading = 'Collaborative Papers' %}
+{% endif %}
+
+<div class="publications publications-by-role">
+  <section class="publication-group" aria-labelledby="first-author-papers">
+    <h2 class="bibliography publication-group-heading" id="first-author-papers">{{ first_heading }}</h2>
+    {% bibliography --group_by none --query @*[publication_role=first]* %}
+  </section>
+
+  <section class="publication-group" aria-labelledby="collaborative-papers">
+    <h2 class="bibliography publication-group-heading" id="collaborative-papers">{{ collab_heading }}</h2>
+    {% bibliography --group_by none --query @*[publication_role=collaboration]* %}
+  </section>
+</div>

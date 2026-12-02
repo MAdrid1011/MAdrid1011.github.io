@@ -7,12 +7,13 @@ nav: true
 nav_order: 7
 lang: zh-CN
 translation_url: /cv/
-cv_responsive: true
+disable_image_tools: true
+page_styles:
+  - al-folio-cv
+  - page-cv
 toc:
   sidebar: left
 ---
-
-<link rel="stylesheet" href="{{ '/assets/css/al-folio-cv.css' | relative_url }}">
 
 {% assign cv = site.data.cv_zh.cv %}
 

@@ -1,0 +1,111 @@
+{% assign is_zh = page.lang | default: 'en' | slice: 0, 2 %}
+{% if is_zh == 'zh' %}
+  {% assign edu_data = site.data.education_zh %}
+  {% assign label_unit = '学院 / 中心' %}
+  {% assign label_advisor = '导师' %}
+  {% assign label_program = '培养项目' %}
+  {% assign label_fields = '专业方向' %}
+{% else %}
+  {% assign edu_data = site.data.education %}
+  {% assign label_unit = 'School / Center' %}
+  {% assign label_advisor = 'Advisor' %}
+  {% assign label_program = 'Program' %}
+  {% assign label_fields = 'Field' %}
+{% endif %}
+
+<div class="education-grid">
+  {% for item in edu_data %}
+    <article class="education-card education-card-{{ item.slug }} reveal-item" style="--education-accent: {{ item.accent }};">
+      <a
+        class="education-logo-panel"
+        href="{{ item.website }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="{% if is_zh == 'zh' %}访问{{ item.institution }}官方网站{% else %}Visit {{ item.institution }} website{% endif %}"
+      >
+        <img
+          src="{{ item.logo | relative_url }}"
+          alt="{% if is_zh == 'zh' %}{{ item.institution }}校徽或标识{% else %}{{ item.institution }} logo{% endif %}"
+          loading="eager"
+          {% if forloop.first %}
+            fetchpriority="high"
+          {% endif %}
+          decoding="async"
+          width="{{ item.logo_width }}"
+          height="{{ item.logo_height }}"
+        >
+      </a>
+
+      <div class="education-card-body">
+        <div class="education-meta">
+          <span class="education-stage">{{ item.stage }}</span>
+          <span class="education-dates"><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ item.dates }}</span>
+        </div>
+
+        <h2>
+          <a href="{{ item.website }}" target="_blank" rel="noopener noreferrer">{{ item.institution }}</a>
+        </h2>
+
+        <div class="education-facts">
+          <div class="education-fact">
+            <span class="education-fact-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
+            <div>
+              <span class="education-fact-label">{{ label_unit }}</span>
+              <span class="education-fact-value">{{ item.unit }}</span>
+            </div>
+          </div>
+
+          {% if item.advisor %}
+            <div class="education-fact">
+              <span class="education-fact-icon"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></span>
+              <div>
+                <span class="education-fact-label">{{ label_advisor }}</span>
+                <span class="education-fact-value">
+                  <a href="{{ item.advisor_url }}" target="_blank" rel="noopener noreferrer">{{ item.advisor }}</a>
+                </span>
+              </div>
+            </div>
+          {% endif %}
+
+          {% if item.program %}
+            <div class="education-fact">
+              <span class="education-fact-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+              <div>
+                <span class="education-fact-label">{{ label_program }}</span>
+                <span class="education-fact-value">{{ item.program }}</span>
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="education-fact">
+            <span class="education-fact-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+            <div>
+              <span class="education-fact-label">{{ item.qualification_label }}</span>
+              <span class="education-fact-value">{{ item.qualification }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="education-disciplines">
+          <span class="education-disciplines-label">
+            {%- if is_zh == 'zh' -%}
+              {{ label_fields }}
+            {%- else -%}
+              {{ label_fields -}}
+              {%- if item.disciplines %}s{% endif -%}
+            {%- endif -%}
+          </span>
+          <div class="education-tags">
+            {% if item.disciplines %}
+              {% for discipline in item.disciplines %}
+                <span>{{ discipline }}</span>
+              {% endfor %}
+            {% else %}
+              <span>{{ item.discipline }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</div>

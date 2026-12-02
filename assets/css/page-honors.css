@@ -1,0 +1,172 @@
+/* Honors list with tier accents & dark-mode legibility */
+
+.honors-showcase {
+  --honor-institutional: #2563eb;
+  --honor-international: #be123c;
+  --honor-municipal: #0f766e;
+  --honor-national: #b45309;
+  --honor-provincial: #7e22ce;
+  padding-top: 0.15rem;
+}
+
+html[data-theme="dark"] .honors-showcase {
+  --honor-institutional: #60a5fa;
+  --honor-international: #fb7185;
+  --honor-municipal: #2dd4bf;
+  --honor-national: #fbbf24;
+  --honor-provincial: #c084fc;
+}
+
+.honor-list {
+  display: grid;
+  gap: 0.72rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.honor-item {
+  --honor-accent: var(--global-theme-color);
+  display: grid;
+  grid-template-columns: 7.4rem minmax(0, 1fr) max-content;
+  column-gap: 1.2rem;
+  align-items: start;
+  padding: 0.98rem 1.1rem;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--honor-accent) 7.5%, var(--global-card-bg-color)),
+    color-mix(in srgb, var(--honor-accent) 2%, var(--global-card-bg-color)) 48%,
+    var(--global-card-bg-color)
+  );
+  border: 1px solid color-mix(in srgb, var(--honor-accent) 20%, var(--global-divider-color));
+  border-left: 4px solid var(--honor-accent);
+  border-radius: var(--site-radius-md);
+  box-shadow: var(--site-shadow-sm);
+  transition:
+    border-color 220ms var(--site-ease),
+    box-shadow 220ms var(--site-ease),
+    transform 220ms var(--site-ease);
+}
+
+.honor-item:hover {
+  border-color: color-mix(in srgb, var(--honor-accent) 44%, var(--global-divider-color));
+  box-shadow: var(--site-shadow-md);
+  transform: translateY(-2px);
+}
+
+.honor-tier-institutional {
+  --honor-accent: var(--honor-institutional);
+}
+
+.honor-tier-international {
+  --honor-accent: var(--honor-international);
+}
+
+.honor-tier-municipal {
+  --honor-accent: var(--honor-municipal);
+}
+
+.honor-tier-national {
+  --honor-accent: var(--honor-national);
+}
+
+.honor-tier-provincial {
+  --honor-accent: var(--honor-provincial);
+}
+
+.honor-year {
+  padding-top: 0.16rem;
+  font-size: 0.83rem;
+  font-weight: 750;
+  color: var(--honor-accent);
+  letter-spacing: 0.015em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.honor-copy {
+  min-width: 0;
+  line-height: 1.55;
+}
+
+.honor-title {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--global-text-color);
+}
+
+.honor-summary {
+  display: block;
+  padding-left: 0.68rem;
+  margin-top: 0.34rem;
+  font-size: 0.82rem;
+  line-height: 1.52;
+  color: var(--global-text-color-light);
+  border-left: 2px solid color-mix(in srgb, var(--honor-accent) 42%, transparent);
+}
+
+.honor-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.honor-level,
+.honor-category {
+  padding: 0.22rem 0.56rem;
+  font-size: 0.69rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.honor-level {
+  color: #ffffff;
+  background: var(--honor-accent);
+  border: 1px solid var(--honor-accent);
+}
+
+html[data-theme="dark"] .honor-level {
+  color: #0b1020;
+}
+
+.honor-category {
+  color: var(--honor-accent);
+  background: color-mix(in srgb, var(--honor-accent) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--honor-accent) 28%, transparent);
+}
+
+@media (max-width: 760px) {
+  .honor-item {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 0.48rem 0.75rem;
+    padding: 0.88rem 0.92rem;
+  }
+
+  .honor-year {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .honor-badges {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .honor-copy {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 420px) {
+  .honor-level,
+  .honor-category {
+    padding-inline: 0.44rem;
+    font-size: 0.64rem;
+  }
+}
