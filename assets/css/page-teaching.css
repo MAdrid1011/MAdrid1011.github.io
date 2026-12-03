@@ -89,6 +89,9 @@ html[data-theme="dark"] .teaching-card {
 }
 
 .teaching-poster-contain {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
   background: radial-gradient(circle at 88% 15%, color-mix(in srgb, var(--teaching-accent) 10%, transparent), transparent 35%), #ffffff;
 }
 
@@ -97,7 +100,11 @@ html[data-theme="dark"] .teaching-poster-contain {
 }
 
 .teaching-poster-contain img {
-  padding: 0.7rem;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 12.5rem;
+  padding: 0;
   object-fit: contain;
   object-position: center;
 }
@@ -386,12 +393,26 @@ html[data-theme="dark"] .teaching-outcome-champion strong {
     min-height: 0;
   }
 
+  .teaching-poster-contain {
+    display: grid;
+    min-height: 10.5rem;
+    padding: 1.25rem 1.5rem 2.4rem;
+  }
+
   .teaching-poster img {
     height: auto;
     min-height: 0;
     max-height: 22rem;
     aspect-ratio: 4 / 3;
     object-position: center 22%;
+  }
+
+  .teaching-poster-contain img {
+    width: auto;
+    max-width: 100%;
+    max-height: 8.5rem;
+    aspect-ratio: auto;
+    object-position: center;
   }
 
   .teaching-footer {

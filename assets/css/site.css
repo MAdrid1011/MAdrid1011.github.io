@@ -803,6 +803,18 @@ footer.sticky-bottom a:hover {
 .post-header {
   animation: siteHeaderEnter 380ms var(--site-ease) both;
 }
+/* Ensure medium-zoom overlays sit above navbar/progress bar and never distort cropped images */
+.medium-zoom-overlay {
+  z-index: 1050 !important;
+}
+
+img.medium-zoom-image--opened {
+  z-index: 1051 !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+  background: transparent;
+}
+
 .reveal-pending {
   opacity: 0;
   transform: translateY(14px);
