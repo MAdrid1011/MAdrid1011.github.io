@@ -1,3 +1,23 @@
+- slug: hust-ai-for-research-talk
+  section: lectures
+  year: "2026"
+  date: 2026 年 12 月
+  type: 受邀报告
+  role: 报告嘉宾
+  title: AI 时代体系结构的判断力与创造力
+  venue: 华中科技大学计算机科学与技术学院“AI 辅助科研学术研讨会（AI for Research）”
+  description: 从问题凝练、架构设计讲到实验评估，讨论如何借助领域知识解释现象、凭研究直觉提出设计构想，再以实验证据修正判断。
+  tags:
+    - 计算机体系结构
+    - AI 辅助科研
+    - 科研方法论
+  icon: comments
+  accent: "#1d4ed8"
+  poster: /assets/img/teaching/hust-ai-for-research-talk.webp
+  poster_width: 724
+  poster_height: 1024
+  poster_alt: 华中科技大学计算机科学与技术学院“AI 辅助科研学术研讨会”海报
+
 - slug: loongson-summer-camp
   section: lectures
   year: "2026"

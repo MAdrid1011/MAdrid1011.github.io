@@ -1,3 +1,23 @@
+- slug: hust-ai-for-research-talk
+  section: lectures
+  year: "2026"
+  date: December 2026
+  type: Invited Talk
+  role: Invited Speaker
+  title: Judgment and Creativity in Computer Architecture in the Era of AI
+  venue: “AI for Research” Academic Symposium, School of Computer Science and Technology, Huazhong University of Science and Technology (HUST)
+  description: Delivered an invited talk spanning problem formulation, architecture design, and experimental evaluation, discussing how to explain phenomena with domain knowledge, propose design ideas through research intuition, and refine judgment with experimental evidence.
+  tags:
+    - Computer Architecture
+    - AI for Research
+    - Research Methodology
+  icon: comments
+  accent: "#1d4ed8"
+  poster: /assets/img/teaching/hust-ai-for-research-talk.webp
+  poster_width: 724
+  poster_height: 1024
+  poster_alt: Poster for the “AI for Research” Academic Symposium at Huazhong University of Science and Technology
+
 - slug: loongson-summer-camp
   section: lectures
   year: "2026"
