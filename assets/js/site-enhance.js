@@ -22,6 +22,16 @@
     );
   }
 
+  // 1b. Clicking anywhere inside a contained poster panel zooms its image
+  document.querySelectorAll(".teaching-poster-contain").forEach((panel) => {
+    panel.addEventListener("click", (event) => {
+      const img = panel.querySelector("img[data-zoomable]");
+      if (img && event.target !== img) {
+        img.click();
+      }
+    });
+  });
+
   // 2. Progressive scroll-reveal choreography (only for below-the-fold items)
   if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
     return;
