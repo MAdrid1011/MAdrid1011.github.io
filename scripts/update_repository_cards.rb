@@ -43,14 +43,20 @@ def fetch_svg(url, destination)
     temporary,
     url,
   )
-  raise "Failed to fetch #{url}" unless downloaded
+  body = downloaded ? File.binread(temporary) : ""
 
-  body = File.binread(temporary)
-  raise "Expected SVG from #{url}" unless body.include?("<svg")
+  unless downloaded && body.include?("<svg")
+    if File.exist?(destination)
+      warn "Warning: failed to refresh #{File.basename(destination)} from #{url}; keeping existing cached SVG."
+      return :kept
+    end
+    raise(downloaded ? "Expected SVG from #{url}" : "Failed to fetch #{url}")
+  end
 
   normalized = body.each_line.map(&:rstrip).join("\n").rstrip
   File.binwrite(temporary, "#{normalized}\n")
   File.rename(temporary, destination)
+  :updated
 ensure
   FileUtils.rm_f(temporary) if defined?(temporary) && File.exist?(temporary)
 end
@@ -60,6 +66,7 @@ def build_url(base, path, **parameters)
 end
 
 expected_files = []
+results = []
 users = REPOSITORIES.fetch("github_users")
 
 users.each do |username|
@@ -67,7 +74,7 @@ users.each do |username|
     filename = "profile-#{card_key(username)}-#{mode}.svg"
     expected_files << filename
     url = build_url(STATS_URL, "/api/", username: username, theme: theme, locale: "en", show_icons: true)
-    fetch_svg(url, File.join(OUTPUT_DIR, filename))
+    results << fetch_svg(url, File.join(OUTPUT_DIR, filename))
   end
 
   { "light" => TROPHY_LIGHT_THEME, "dark" => TROPHY_DARK_THEME }.each do |mode, theme|
@@ -86,7 +93,7 @@ users.each do |username|
         rank: "-C",
         column: columns,
       )
-      fetch_svg(url, File.join(OUTPUT_DIR, filename))
+      results << fetch_svg(url, File.join(OUTPUT_DIR, filename))
     end
   end
 end
@@ -108,7 +115,7 @@ REPOSITORIES.fetch("github_repos").each do |repository|
       show_owner: show_owner,
       description_lines_count: DESCRIPTION_LINES,
     )
-    fetch_svg(url, File.join(OUTPUT_DIR, filename))
+    results << fetch_svg(url, File.join(OUTPUT_DIR, filename))
   end
 end
 
@@ -116,4 +123,4 @@ Dir.glob(File.join(OUTPUT_DIR, "*.svg")).each do |existing|
   FileUtils.rm_f(existing) unless expected_files.include?(File.basename(existing))
 end
 
-puts "Updated #{expected_files.length} local repository card assets."
+puts "Updated #{results.count(:updated)} local repository card assets (#{results.count(:kept)} kept from cache)."
