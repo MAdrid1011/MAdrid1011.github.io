@@ -47,6 +47,11 @@ cv:
         releaseDate: 2027
         url: https://hpca-conf.org/2027/
         summary: "Yudong Mu, Minnan Pei, Zhihua Fan, **Zirui Ma**, Gang Li, Zhuoran Song, Yu Huang, Dongrui Fan, Xiaochun Ye, and Wenming Li."
+      - title: "Tetris: A Hardware-Aware Packetization Framework for Pair-Based Sparse Execution in LLM Inference"
+        publisher: ASPLOS 2027 · CCF-A · 已接收
+        releaseDate: 2027
+        url: https://www.asplos-conference.org/
+        summary: "Tengfei Xia, Zhihua Fan, Yudong Mu, **Zirui Ma**, Shaonan Ma, Xiaochun Ye, and Wenming Li."
       - title: "KVFlow: Unifying KV Cache Semantics and Streaming for Edge LLM Inference"
         publisher: DATE 2027 · CCF-B · 已接收
         releaseDate: 2027

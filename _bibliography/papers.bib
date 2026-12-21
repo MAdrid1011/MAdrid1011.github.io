@@ -33,6 +33,22 @@
   selected        = {false}
 }
 
+@inproceedings{xia2027tetris,
+  publication_role = {collaboration},
+  collaboration_priority = {1},
+  abbr            = {ASPLOS'27},
+  title           = {Tetris: A Hardware-Aware Packetization Framework for Pair-Based Sparse Execution in LLM Inference},
+  author          = {Tengfei Xia and Zhihua Fan and Yudong Mu and Zirui Ma and Shaonan Ma and Xiaochun Ye and Wenming Li},
+  booktitle       = {32nd ACM International Conference on Architectural Support for Programming Languages and Operating Systems},
+  year            = {2027},
+  preview         = {tetris.webp},
+  abstract        = {Unstructured pruning can substantially reduce the computation and storage of LLM inference, yet its irregular nonzero distribution often prevents hardware from realizing these savings. Existing solutions either enforce predefined sparse patterns or preserve unstructured weights while relying on complex runtime routing and multi-destination reduction. This tradeoff is not fundamental: in LLM inference, pruned weights are fixed, so their structural irregularity can be resolved before deployment rather than repeatedly reconstructed at runtime. We present Tetris, an offline-compiled execution framework that translates unstructured sparsity into bounded-irregular computation. Its central abstraction, Pair, groups nonzeros from at most two sparse rows and statically records their lane assignments, operand selections, and output destinations. This two-row contract captures most cross-row fine-grained parallelism at moderate sparsity of LLM while bounding compilation complexity, metadata, routing, and reduction fan-out. A hardware-aware Packetizer constructs Pairs through maximum-weight matching using an objective jointly accounting for lane occupancy, operand-routing cost, and reduction balance. A parameterized hardware template then executes the compiled Pairs through deterministic decoding, bounded operand delivery, two-destination tagged reduction, and resident accumulation. Across four representative LLMs, Tetris achieves geometric-mean operator-level and end-to-end speedups of 2.84x and 1.47x over SOTA GPU baseline SpInfer. Compared with SOTA accelerators under matched configurations, Tetris delivers higher performance with lower area and power, demonstrating the simplicity and efficiency of the bounded-irregular Pair abstraction.},
+  website         = {https://www.asplos-conference.org/},
+  bibtex_show     = {true},
+  note            = {CCF-A · Accepted},
+  selected        = {false}
+}
+
 @inproceedings{zhang2027kvflow,
   publication_role = {collaboration},
   collaboration_priority = {4},

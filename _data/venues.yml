@@ -2,6 +2,10 @@
   url: https://hpca-conf.org/2027/
   color: "#0e7490"
 
+"ASPLOS’27":
+  url: https://www.asplos-conference.org/
+  color: "#335c99"
+
 "DATE’27":
   url: https://date27.date-conference.com/
   color: "#b65b22"
